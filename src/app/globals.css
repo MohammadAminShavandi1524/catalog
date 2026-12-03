@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* =========================
+   TAILWIND THEME TOKENS
+========================= */
+
+@theme inline {
+  /* Fonts */
+  --font-IRANYekanX: "IRANYekanX", sans-serif;
+  --font-Montserrat: "Montserrat", sans-serif;
+
+  /* Background */
+  --color-background: var(--background);
+  --color-secondary-bg: var(--secondary-bg);
+  --color-foreground: var(--foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-custom-primary: var(--custom-primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+
+  /* Text */
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Cards */
+  --color-card: var(--card);
+  --color-card-secondary: var(--card-secondary);
+  --color-card-tertiary: var(--card-tertiary);
+
+  --color-card-foreground: var(--card-foreground);
+  --color-card-secondary-foreground: var(--card-secondary-foreground);
+  --color-card-tertiary-foreground: var(--card-tertiary-foreground);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-secondary: var(--border-secondary);
+
+  /* UI */
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Status */
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  /* Popover */
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+}
+
+/* =========================
+   COLOR VARIABLES
+========================= */
+
+:root {
+  /* Background */
+  --background: #fcfeff;
+  --secondary-bg: #f5f5f5;
+  --foreground: #0a0a0a;
+
+  /* Brand */
+  --primary: #002b53;
+  --primary-hover: #0a4a7a;
+  --custom-primary: #1e9dbd;
+  --secondary: #e6f0f7;
+  --tertiary: #f2f6fa;
+
+  /* Text */
+  --muted-foreground: #737373;
+
+  /* Cards */
+  --card: #2f6bff;
+  --card-secondary: #c9364f;
+  --card-tertiary: #6a2bbf;
+
+  --card-foreground: #60a5fa;
+  --card-secondary-foreground: #fb7185;
+  --card-tertiary-foreground: #c084fc;
+
+  /* Borders */
+  --border: #e5e5e5;
+  --border-secondary: #cfcfcf;
+
+  /* UI */
+  --input: #e5e5e5;
+  --ring: #94a3b8;
+
+  --accent: #f3f4f6;
+  --accent-foreground: #111111;
+
+  /* Status */
+  --destructive: #ef4444;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+
+  /* Popover */
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-IRANYekanX;
+  }
+
+  :lang(en) {
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+/* =========================
+   CATALOG SETTINGS
+========================= */
+
+:root {
+  --catalog-width: 420mm;
+  --catalog-height: 297mm;
+}
+
+.catalog-sheet {
+  position: relative;
+  width: var(--catalog-width);
+  height: var(--catalog-height);
+  min-width: var(--catalog-width);
+  min-height: var(--catalog-height);
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--background);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.catalog-fold-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 1px dashed #94a3b8;
+  pointer-events: none;
+  z-index: 50;
+}
