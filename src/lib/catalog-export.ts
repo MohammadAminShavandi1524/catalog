@@ -1,115 +1,53 @@
-import { toPng } from "html-to-image";
-import { jsPDF } from "jspdf";
-
-const A3_WIDTH = 420;
-const A3_HEIGHT = 297;
-
-const EXPORT_WIDTH = 4961;
-const EXPORT_HEIGHT = 3508;
-
-async function capturePage(id: string): Promise<string> {
-  const element = document.getElementById(id);
-
-  if (!element) {
-    throw new Error(`Catalog page "${id}" not found.`);
-  }
-
-  await document.fonts.ready;
-
-  await Promise.all(
-    Array.from(element.querySelectorAll("img")).map(
-      (image) => image.decode()
-    )
+async function downloadFile(
+  format: "png" | "pdf",
+  page: string,
+  filename: string,
+) {
+  const response = await fetch(
+    `/api/catalog-export?format=${format}&page=${page}`,
   );
 
-  return toPng(element, {
-    pixelRatio: 1,
-    canvasWidth: EXPORT_WIDTH,
-    canvasHeight: EXPORT_HEIGHT,
-    skipAutoScale: true,
-  });
-}
+  if (!response.ok) {
+    throw new Error("Catalog export failed.");
+  }
 
-/* =========================
-   EXPORT PNG
-========================= */
-
-export async function exportImage(
-  id: string,
-  filename: string
-) {
-  const image = await capturePage(id);
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
 
-  link.download = `${filename}.png`;
-  link.href = image;
+  link.href = url;
+  link.download = `${filename}.${format}`;
+
+  document.body.appendChild(link);
   link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
-/* =========================
-   EXPORT SINGLE PAGE PDF
-========================= */
+export async function exportImage(id: string, filename: string) {
+  const page = id.replace("catalog-page-", "");
 
-export async function exportPDF(
-  id: string,
-  filename: string
-) {
-  const image = await capturePage(id);
-
-  const pdf = new jsPDF({
-    orientation: "landscape",
-    unit: "mm",
-    format: [A3_WIDTH, A3_HEIGHT],
-    compress: true,
-  });
-
-  pdf.addImage(
-    image,
-    "PNG",
-    0,
-    0,
-    A3_WIDTH,
-    A3_HEIGHT
-  );
-
-  pdf.save(`${filename}.pdf`);
+  await downloadFile("png", page, filename);
 }
 
-/* =========================
-   EXPORT ALL PAGES PDF
-========================= */
+export async function exportPDF(id: string, filename: string) {
+  const page = id.replace("catalog-page-", "");
 
-export async function exportFullPDF(
-  ids: string[],
-  filename: string
-) {
-  const pdf = new jsPDF({
-    orientation: "landscape",
-    unit: "mm",
-    format: [A3_WIDTH, A3_HEIGHT],
-    compress: true,
-  });
+  await downloadFile("pdf", page, filename);
+}
 
-  for (let i = 0; i < ids.length; i++) {
-    const image = await capturePage(ids[i]);
-
-    if (i > 0) {
-      pdf.addPage(
-        [A3_WIDTH, A3_HEIGHT],
-        "landscape"
-      );
-    }
-
-    pdf.addImage(
-      image,
-      "PNG",
-      0,
-      0,
-      A3_WIDTH,
-      A3_HEIGHT
-    );
+export async function exportFullPDF(ids: string[], filename: string) {
+  if (
+    ids.length !== 2 ||
+    ids[0] !== "catalog-page-1" ||
+    ids[1] !== "catalog-page-2"
+  ) {
+    throw new Error("Invalid catalog pages.");
   }
 
-  pdf.save(`${filename}.pdf`);
+  await downloadFile("pdf", "all", filename);
 }

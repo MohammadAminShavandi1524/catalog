@@ -89,7 +89,6 @@
   /* UI */
   --input: #e5e5e5;
   --ring: #94a3b8;
-
   --accent: #f3f4f6;
   --accent-foreground: #111111;
 
@@ -101,6 +100,10 @@
   /* Popover */
   --popover: #ffffff;
   --popover-foreground: #111111;
+
+  /* Catalog Dimensions */
+  --catalog-width: 420mm;
+  --catalog-height: 297mm;
 }
 
 /* =========================
@@ -110,6 +113,13 @@
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
   }
 
   body {
@@ -122,34 +132,100 @@
 }
 
 /* =========================
-   CATALOG SETTINGS
+   CATALOG SHEET
 ========================= */
-
-:root {
-  --catalog-width: 420mm;
-  --catalog-height: 297mm;
-}
 
 .catalog-sheet {
   position: relative;
+
+  /* Dimensions */
   width: var(--catalog-width);
   height: var(--catalog-height);
+
   min-width: var(--catalog-width);
   min-height: var(--catalog-height);
+
+  max-width: var(--catalog-width);
+  max-height: var(--catalog-height);
+
+  /* Reset */
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+
+  /* Layout */
+  direction: ltr;
+  display: block;
+  flex-shrink: 0;
   box-sizing: border-box;
   overflow: hidden;
+
+  /* Background */
   background-color: var(--background);
+
+  /* Print Colors */
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+
+/* =========================
+   CATALOG FOLD GUIDE
+========================= */
 
 .catalog-fold-line {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
+
   width: 0;
   border-left: 1px dashed #94a3b8;
+
   pointer-events: none;
   z-index: 50;
+}
+
+/* =========================
+   PRINT PAGE SETTINGS
+========================= */
+
+@page {
+  size: A3 landscape;
+  margin: 0;
+}
+
+/* =========================
+   PRINT STYLES
+========================= */
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .catalog-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    break-inside: avoid;
+    break-after: page;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .catalog-sheet:last-child {
+    break-after: auto;
+  }
+
+  .catalog-fold-line {
+    display: none !important;
+  }
 }

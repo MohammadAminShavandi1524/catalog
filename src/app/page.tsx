@@ -4,9 +4,10 @@ import { useState } from "react";
 
 import CatalogSheet from "@/components/catalog/CatalogSheet";
 import PageOne from "@/components/catalog/PageOne";
-import PageTwo from "@/components/catalog/PageTwo";
+
 
 import { exportImage, exportPDF, exportFullPDF } from "@/lib/catalog-export";
+import PageTwo from "@/components/catalog/page-two/PageTwo";
 
 export default function Home() {
   const [showGuide, setShowGuide] = useState(true);
