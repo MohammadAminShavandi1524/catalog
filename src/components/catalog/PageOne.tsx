@@ -72,10 +72,11 @@ export default function PageOne() {
             <Image
               src="/LogoType-Color.png"
               alt="آتی هوش بنیان"
-              width={260}
-              height={90}
+              width={989}
+              height={303}
               className="h-auto w-[300px] object-contain"
               priority
+              unoptimized
             />
           </div>
 

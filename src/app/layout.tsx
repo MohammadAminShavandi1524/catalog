@@ -4,8 +4,8 @@ import "../Webfonts/fontiran.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "کاتالوگ آرکات",
-  description: "RCUT Catalog",
+  title: "کاتالوگ",
+  description: "Catalog",
 };
 
 export default function RootLayout({
