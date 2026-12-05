@@ -68,7 +68,19 @@ function BrandArtwork() {
 
       {/* First Metric Background */}
       <path
-        d="M24 509L100 415Q118 391 152 391H286Q314 391 303 420L242 598Q234 628 204 628H51Q19 628 19 596V541Q19 523 24 509Z"
+        d="
+    M19 541
+    C19 526 23 515 33 503
+    L100 415
+    Q118 391 152 391
+    H286
+    Q314 391 303 420
+    L242 598
+    Q234 628 204 628
+    H45
+    Q19 628 19 602
+    Z
+  "
         fill={DEEP}
       />
 
@@ -80,10 +92,11 @@ function BrandArtwork() {
 
       {/* First Section Outline */}
       <path
-        d="M133 645H734Q763 645 771 619L777 599"
+        d="M133 645H734Q775 645 777 616"
         fill="none"
         stroke="#7795a7"
         strokeWidth="1.1"
+        strokeLinecap="round"
       />
 
       {/* Second Section Outline */}
@@ -92,21 +105,63 @@ function BrandArtwork() {
         fill="none"
         stroke="#7795a7"
         strokeWidth="1.1"
+        strokeLinecap="round"
       />
 
-      {/* Footer Geometry */}
+      {/* =========================
+          FOOTER GEOMETRY
+      ========================= */}
+
+      {/* Continuous Navy Base */}
       <path
-        d="M0 1094H490Q515 1094 540 1079Q555 1068 585 1068H650L606 1123H0Z"
+        d="
+          M0 1094
+          H480
+          C500 1094 512 1094 524 1085
+          C540 1073 557 1068 585 1068
+          H794
+          V1123
+          H0
+          Z
+        "
+        fill={DEEP}
+      />
+
+      {/* Teal Curved Shape */}
+      <path
+        d="
+          M493 1123
+          C504 1110 514 1095 524 1085
+          C540 1073 557 1068 585 1068
+          H650
+          L606 1123
+          Z
+        "
         fill={TEAL}
       />
 
-      <path d="M0 1094H484Q507 1094 528 1080L493 1123H0Z" fill={DEEP} />
-
+      {/* First White Separator */}
       <path
-        d="M661 1075H685L645 1123H621Z
-           M696 1075H720L680 1123H656Z
-           M731 1075H794V1123H691Z"
-        fill={DEEP}
+        d="
+          M650 1068
+          H665
+          L621 1123
+          H606
+          Z
+        "
+        fill="#ffffff"
+      />
+
+      {/* Second White Separator */}
+      <path
+        d="
+          M685 1068
+          H700
+          L656 1123
+          H641
+          Z
+        "
+        fill="#ffffff"
       />
     </svg>
   );
@@ -175,7 +230,7 @@ function ProductionIcon() {
 
       <g
         stroke={NAVY}
-        strokeWidth="3"
+        strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -214,13 +269,6 @@ function ProductionIcon() {
              M122 57L133 65V73"
         />
       </g>
-
-      {/* Graphic Details */}
-      <g fill={TEAL}>
-        {[0, 1, 2, 3].map((i) => (
-          <circle key={i} cx={48 + i * 7} cy="41" r="1.3" />
-        ))}
-      </g>
     </svg>
   );
 }
@@ -242,7 +290,7 @@ function CncIcon() {
 
       <g
         stroke={NAVY}
-        strokeWidth="3"
+        strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -309,7 +357,7 @@ function Benefits({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex items-start gap-[9px] text-[15px] leading-[1.65] font-semibold text-primary"
+          className="flex items-start gap-[9px] text-[15.5px] leading-[1.65] font-semibold text-primary"
         >
           <span
             aria-hidden="true"
@@ -345,13 +393,13 @@ function Metric({ value, children, dark = false }: MetricProps) {
         dir="ltr"
         className={`flex items-baseline justify-center gap-[3px] leading-[1.16] font-black whitespace-nowrap tabular-nums ${
           dark
-            ? "translate-x-[17px] text-[62px] text-[#42b4cc]"
-            : "text-[66px] text-primary"
+            ? "translate-x-[17px] text-[64px] text-[#42b4cc]"
+            : "text-[68px] text-primary"
         }`}
       >
         {value}
 
-        <span className={dark ? "text-[32px]" : "text-[35px]"}>٪</span>
+        <span className={dark ? "text-[40px]" : "text-[42px]"}>٪</span>
       </div>
 
       {/* Divider */}
@@ -409,7 +457,7 @@ export default function PageTwoRight() {
       </div>
 
       {/* Main Heading */}
-      <h2 className="absolute top-[11.843%] left-[31.486%] m-0 w-[64.861%] text-right text-[35px] leading-[1.5] font-black tracking-normal">
+      <h2 className="absolute top-[11.843%] left-[31.486%] m-0 w-[64.861%] text-right text-[38px] leading-[1.5] font-black tracking-normal">
         نرم‌افزارهای تخصصی صنعتی
       </h2>
 
@@ -424,16 +472,41 @@ export default function PageTwoRight() {
 
       {/* First System Title */}
       <h3 className="absolute top-[28.673%] left-[32.494%] m-0 w-[63.854%] text-right text-[22px] leading-[1.5] font-extrabold text-primary">
-        سیستم پایش هوشمند خطوط تولید و محصول
+        پایش هوشمند خطوط تولید و محصول
       </h3>
 
-      {/* First System Description */}
-      <p className="absolute top-[32.4%] right-[3.779%] m-0 w-[53%] text-justify text-[15px] leading-[1.78] font-normal text-[#303942] [text-align-last:right]">
-        این سامانه با بهره‌گیری از سنسورهای پیشرفته و تحلیل هوشمند داده‌ها،
-        عملکرد دستگاه‌های CNC و خطوط تولید صنعتی را به‌صورت لحظه‌ای پایش می‌کند.
-        با شناسایی ناهنجاری‌ها و انحراف از شرایط استاندارد، امکان تشخیص زودهنگام
-        خطاها، کاهش ضایعات و افزایش بهره‌وری را فراهم می‌سازد.
-      </p>
+      {/* First System Content */}
+      <div className="absolute top-[32.4%] right-[3.779%] w-[53%]">
+        {/* First System Description */}
+        <p className="m-0 w-full text-justify text-[15.5px] leading-[1.72] font-normal text-[#303942] [text-align-last:right]">
+          این سامانه با بهره‌گیری از سنسورهای پیشرفته و تحلیل هوشمند داده‌ها،
+          عملکرد دستگاه‌های CNC و خطوط تولید صنعتی را به‌صورت لحظه‌ای پایش
+          می‌کند. با شناسایی ناهنجاری‌ها و انحراف از شرایط استاندارد، امکان
+          تشخیص زودهنگام خطاها، کاهش ضایعات و افزایش بهره‌وری را فراهم می‌سازد.
+        </p>
+
+        {/* Benefits & Production Illustration */}
+        <div
+          dir="rtl"
+          className="mt-[16px] grid grid-cols-[minmax(0,1fr)_180px] items-center gap-2"
+        >
+          {/* First System Benefits */}
+          <div className="min-w-0 [&>ul]:gap-[11px]">
+            <Benefits
+              items={[
+                "تشخیص زودهنگام خطاها",
+                "کاهش ضایعات تولید",
+                "ارتقای کیفیت و بهره‌وری",
+              ]}
+            />
+          </div>
+
+          {/* Production Line Illustration */}
+          <div className="h-[120px] w-full">
+            <ProductionIcon />
+          </div>
+        </div>
+      </div>
 
       {/* First Performance Metric */}
       <div className="absolute top-[38.646%] left-[6.927%] h-[14.604%] w-[25.819%]">
@@ -444,25 +517,9 @@ export default function PageTwoRight() {
         </Metric>
       </div>
 
-      {/* Production Line Illustration */}
-      <div className="absolute top-[45.8%] left-[39%] h-[10.8%] w-[27%]">
-        <ProductionIcon />
-      </div>
-
-      {/* First System Benefits */}
-      <div className="absolute top-[46.2%] right-[4.5%] w-[29%]">
-        <Benefits
-          items={[
-            "تشخیص زودهنگام خطاها",
-            "کاهش ضایعات تولید",
-            "ارتقای کیفیت و بهره‌وری",
-          ]}
-        />
-      </div>
-
       {/* =========================
-    SECOND INDUSTRIAL SYSTEM
-========================= */}
+          SECOND INDUSTRIAL SYSTEM
+      ========================= */}
 
       {/* Second System Title */}
       <h3 className="absolute top-[65.5%] left-[4.786%] m-0 w-[53%] text-right text-[22px] leading-[1.5] font-extrabold text-primary">
@@ -472,7 +529,7 @@ export default function PageTwoRight() {
       {/* Second System Content */}
       <div className="absolute top-[69.5%] left-[4.786%] w-[53%]">
         {/* Second System Description */}
-        <p className="m-0 w-full text-justify text-[15px] leading-[1.78] font-normal text-[#303942] [text-align-last:right]">
+        <p className="m-0 w-full text-justify text-[15.5px] leading-[1.72] font-normal text-[#303942] [text-align-last:right]">
           این سامانه با پایش لحظه‌ای وضعیت تجهیزات، تغییرات غیرعادی در عملکرد
           دستگاه‌ها را شناسایی می‌کند و پیش از وقوع خرابی‌های جدی به تیم نگهداری
           هشدار می‌دهد. مدیران تولید می‌توانند با بررسی روند عملکرد تجهیزات در
@@ -483,10 +540,10 @@ export default function PageTwoRight() {
         {/* Benefits & CNC Illustration */}
         <div
           dir="rtl"
-          className="mt-[16px] grid grid-cols-[168px_minmax(0,1fr)] items-center gap-2"
+          className="mt-[16px] grid grid-cols-[180px_minmax(0,1fr)] items-center gap-2"
         >
           {/* CNC Machine Illustration */}
-          <div className="h-[112px] w-full translate-x-[10px]">
+          <div className="h-[120px] w-full translate-x-[10px]">
             <CncIcon />
           </div>
 
