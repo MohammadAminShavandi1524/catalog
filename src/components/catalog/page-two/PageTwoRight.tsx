@@ -90,23 +90,7 @@ function BrandArtwork() {
         fill="#e6edf2"
       />
 
-      {/* First Section Outline */}
-      <path
-        d="M133 645H734Q775 645 777 616"
-        fill="none"
-        stroke="#7795a7"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
-
-      {/* Second Section Outline */}
-      <path
-        d="M32 1018Q32 1056 74 1056H724Q770 1056 775 1010"
-        fill="none"
-        stroke="#7795a7"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
+      
 
       {/* =========================
           FOOTER GEOMETRY
