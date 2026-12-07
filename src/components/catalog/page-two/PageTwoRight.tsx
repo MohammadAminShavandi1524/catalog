@@ -82,15 +82,20 @@ function BrandArtwork() {
     Z
   "
         fill={DEEP}
+        style={{
+          filter:
+            "drop-shadow(0px 12px 20px rgba(8, 26, 47, 0.40)) drop-shadow(0px 5px 10px rgba(8, 26, 47, 0.26))",
+        }}
       />
 
       {/* Second Metric Background */}
       <path
         d="M565 775H749Q781 775 781 809V966Q781 1001 746 1001H525Q493 1001 504 970L536 809Q543 775 565 775Z"
         fill="#e6edf2"
+        style={{
+          filter: "drop-shadow(0px 8px 9px rgba(22, 44, 64, 0.18))",
+        }}
       />
-
-      
 
       {/* =========================
           FOOTER GEOMETRY

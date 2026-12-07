@@ -259,7 +259,15 @@ function NetworkConnections() {
       </g>
 
       {/* Central Hub */}
-      <circle cx="367" cy="135" r="86" fill={DEEP} />
+      <circle
+        cx="367"
+        cy="135"
+        r="86"
+        fill={DEEP}
+        style={{
+          filter: "drop-shadow(0px 8px 16px rgba(22, 44, 64, 0.42))",
+        }}
+      />
     </svg>
   );
 }
@@ -280,7 +288,7 @@ function ServiceNode({
   return (
     <div
       dir="ltr"
-      className={`flex h-full w-full items-center gap-2 border-0 bg-[#e6edf2] ${
+      className={`flex h-full w-full items-center gap-2 border-0 bg-[#e6edf2] shadow-[0_8px_18px_rgba(22,44,64,0.18)] ${
         side === "left"
           ? "flex-row rounded-[12px_9999px_9999px_12px] pl-3 pr-[4px]"
           : "flex-row-reverse rounded-[9999px_12px_12px_9999px] pr-3 pl-[4px]"
@@ -297,7 +305,7 @@ function ServiceNode({
       </div>
 
       {/* Circular Service Icon */}
-      <div className="flex size-[58px] shrink-0 items-center justify-center rounded-full border-0 bg-white">
+      <div className="flex size-[58px] shrink-0 items-center justify-center rounded-full border-0 bg-white shadow-[0_6px_14px_rgba(22,44,64,0.20)]">
         <Icon
           size={30}
           strokeWidth={1.8}
@@ -308,7 +316,6 @@ function ServiceNode({
     </div>
   );
 }
-
 /* =========================
    INFRASTRUCTURE ILLUSTRATION
 ========================= */
@@ -470,9 +477,9 @@ function WebsiteServiceCard({
   const Icon = service.icon;
 
   return (
-    <div className="relative flex h-full min-w-0 flex-col items-center rounded-[16px] border-0 bg-[#f1f5f8] px-4 pt-[48px] pb-5 text-center">
+    <div className="relative flex h-full min-w-0 flex-col items-center rounded-[16px] border-0 bg-[#f1f5f8] px-4 pt-[48px] pb-5 text-center shadow-[0_8px_18px_rgba(22,44,64,0.18)]">
       {/* Floating Circular Icon */}
-      <div className="absolute -top-[34px] left-1/2 flex size-[68px] -translate-x-1/2 items-center justify-center rounded-full border border-[#a4c4d2] bg-[#f7fafc]">
+      <div className="absolute -top-[34px] left-1/2 flex size-[68px] -translate-x-1/2 items-center justify-center rounded-full border border-[#a4c4d2] bg-[#f7fafc] shadow-[0_6px_14px_rgba(22,44,64,0.20)]">
         <Icon
           size={36}
           strokeWidth={1.8}
