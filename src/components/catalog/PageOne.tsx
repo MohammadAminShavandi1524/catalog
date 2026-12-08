@@ -11,6 +11,13 @@ import {
 import Image from "next/image";
 
 /* =========================
+   COVER BRAND COLORS
+========================= */
+
+const COVER_NAVY = "#192e44";
+const COVER_TEAL = "#158697";
+
+/* =========================
    SERVICES DATA
 ========================= */
 
@@ -53,18 +60,119 @@ const services = [
   },
 ];
 
+/* =========================
+   FRONT COVER VECTOR ARTWORK
+========================= */
+
+function FrontCoverArtwork() {
+  return (
+    <svg
+      viewBox="0 0 1055 1491"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 block h-full w-full"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Navy Background */}
+      <rect
+        x="0"
+        y="0"
+        width="1055"
+        height="1491"
+        fill={COVER_NAVY}
+      />
+
+      {/* Main Teal Brand Shape */}
+      <path
+        d="
+          M0 498.5
+          H570.5
+
+          C728.1 493.9
+           865.9 597.2
+           868.5 760.5
+
+          C869.9 882.1
+           776.5 990.6
+           655.5 1000.5
+
+          H327.5
+
+          L398.5 904.5
+
+          C426.5 872.3
+           457.5 859.4
+           497.5 856.5
+
+          H615.5
+
+          C673.8 853
+           721.9 811
+           723.5 750.5
+
+          C724.1 688.6
+           671.4 640.6
+           610.5 641.5
+
+          H0
+
+          Z
+        "
+        fill={COVER_TEAL}
+      />
+
+      {/* Secondary Teal Brand Shape */}
+      <path
+        d="
+          M0 880.5
+
+          C23 874.1
+           47.2 871.7
+           71.5 869.5
+
+          H378.5
+
+          L302.5 972.5
+
+          C278.7 997.3
+           251.6 1008.8
+           219.5 1013.5
+
+          H106.5
+
+          C63.8 1016.3
+           25.8 1032.4
+           0 1068.5
+
+          Z
+        "
+        fill={COVER_TEAL}
+      />
+    </svg>
+  );
+}
+
+/* =========================
+   PAGE ONE - OUTER COVER
+========================= */
+
 export default function PageOne() {
   return (
     <div className="grid h-full w-full grid-cols-2" dir="ltr">
-      {/* Front Cover - Left Side */}
+      {/* =========================
+          FRONT COVER - LEFT SIDE
+      ========================= */}
+
       <div
         dir="rtl"
-        className="relative h-full w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+        className="relative h-full w-full overflow-hidden"
         style={{
-          backgroundImage: "url('/first-bg.webp')",
-          backgroundColor: "#162c40",
+          backgroundColor: COVER_NAVY,
         }}
       >
+        {/* Front Cover Vector Background */}
+        <FrontCoverArtwork />
+
         {/* Front Cover Content */}
         <div className="absolute bottom-[5.5%] left-[7.5%] z-10 flex w-[64.5%] flex-col">
           {/* Logo */}
@@ -105,7 +213,10 @@ export default function PageOne() {
         </div>
       </div>
 
-      {/* Back Cover - Right Side */}
+      {/* =========================
+          BACK COVER - RIGHT SIDE
+      ========================= */}
+
       <div
         dir="rtl"
         className="relative flex h-full w-full flex-col overflow-hidden bg-white"
@@ -168,7 +279,10 @@ export default function PageOne() {
                     {/* Service Items */}
                     <ul className="flex flex-col gap-2.5">
                       {service.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5"
+                        >
                           <span className="mt-[11px] h-[5px] w-[5px] shrink-0 rounded-full bg-custom-primary" />
 
                           <span className="text-[15px] leading-[1.8] font-normal text-white">
@@ -292,7 +406,7 @@ export default function PageOne() {
                     />
 
                     <p className="text-[14px] leading-[1.85] text-foreground">
-                      پونک، خیابان مخبری، پلاک ۱۰، واحد ۱۰
+                      تهران، بزرگراه اشرفی اصفهانی، بلوار مخبری، پلاک ۱۰، واحد ۱۰
                     </p>
                   </div>
                 </div>
